@@ -103,7 +103,7 @@ function makeRandom(seed) {
   }
 }
 
-export default function NeuralField({ count = 9000, scrollRef, pointerRef }) {
+export default function NeuralField({ count = 9000, clockRef, scrollRef, pointerRef }) {
   const matRef = useRef()
   const smoothed = useRef({ x: 0, y: 0, scroll: 0 })
 
@@ -151,7 +151,7 @@ export default function NeuralField({ count = 9000, scrollRef, pointerRef }) {
       uScroll: { value: 0 },
       uPointer: { value: new THREE.Vector2() },
       uSize: { value: 1.5 },
-      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uPixelRatio: { value: 1 },
       uColorA: { value: new THREE.Color('#4fe3b0') },
       uColorB: { value: new THREE.Color('#f0a83c') },
       uOpacity: { value: 0.7 },
@@ -172,7 +172,9 @@ export default function NeuralField({ count = 9000, scrollRef, pointerRef }) {
     smoothed.current.y += (p.y - smoothed.current.y) * dt * 3.2
     smoothed.current.scroll += (s - smoothed.current.scroll) * dt * 4.5
 
-    u.uTime.value = state.clock.elapsedTime
+    u.uTime.value = clockRef.current.time
+    // Follows the canvas, so points keep their size whatever the DPR cap is.
+    u.uPixelRatio.value = state.viewport.dpr
     u.uPointer.value.set(smoothed.current.x, smoothed.current.y)
     u.uScroll.value = smoothed.current.scroll
   })

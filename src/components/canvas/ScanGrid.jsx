@@ -64,7 +64,7 @@ const fragmentShader = /* glsl */ `
   }
 `
 
-export default function ScanGrid({ scrollRef, y = -9, opacity = 0.5 }) {
+export default function ScanGrid({ clockRef, scrollRef, y = -9, opacity = 0.5 }) {
   const matRef = useRef()
   const eased = useRef(0)
 
@@ -79,12 +79,12 @@ export default function ScanGrid({ scrollRef, y = -9, opacity = 0.5 }) {
     [opacity],
   )
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     const u = matRef.current?.uniforms
     if (!u) return
     const target = scrollRef?.current?.progress ?? 0
     eased.current += (target - eased.current) * Math.min(delta, 0.05) * 4.5
-    u.uTime.value = state.clock.elapsedTime
+    u.uTime.value = clockRef.current.time
     u.uScroll.value = eased.current
   })
 

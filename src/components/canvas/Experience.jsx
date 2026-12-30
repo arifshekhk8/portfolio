@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+import FrameDriver from './FrameDriver.jsx'
 import NeuralField from './NeuralField.jsx'
 import ScanGrid from './ScanGrid.jsx'
 import { tierSettings } from '../../utils/device.js'
@@ -34,26 +35,19 @@ function CameraRig({ scrollRef, pointerRef }) {
 
 export default function Experience({ tier = 'high', scrollRef, pointerRef }) {
   const cfg = tierSettings[tier] ?? tierSettings.mid
-  const [visible, setVisible] = useState(() => !document.hidden)
-
-  // Stop rendering entirely while the tab is in the background.
-  useEffect(() => {
-    const onVis = () => setVisible(!document.hidden)
-    document.addEventListener('visibilitychange', onVis)
-    return () => document.removeEventListener('visibilitychange', onVis)
-  }, [])
+  const clockRef = useRef({ time: 0, speed: 1, awake: true })
 
   if (cfg.particles === 0) return null
 
   return (
     <Canvas
       className="stage__canvas"
-      frameloop={visible ? 'always' : 'never'}
+      // FrameDriver asks for each frame; see there for the cap and the idle stop.
+      frameloop="demand"
       dpr={cfg.dpr}
       gl={{
         antialias: false,
         alpha: true,
-        powerPreference: 'high-performance',
         stencil: false,
         depth: true,
       }}
@@ -63,9 +57,20 @@ export default function Experience({ tier = 'high', scrollRef, pointerRef }) {
     >
       <fog attach="fog" args={['#05070b', 26, 92]} />
       <Suspense fallback={null}>
+        {/* First, so the clock has moved before anything below reads it. */}
+        <FrameDriver clockRef={clockRef} />
         <CameraRig scrollRef={scrollRef} pointerRef={pointerRef} />
-        <NeuralField count={cfg.particles} scrollRef={scrollRef} pointerRef={pointerRef} />
-        <ScanGrid scrollRef={scrollRef} opacity={tier === 'high' ? 0.52 : 0.3} />
+        <NeuralField
+          count={cfg.particles}
+          clockRef={clockRef}
+          scrollRef={scrollRef}
+          pointerRef={pointerRef}
+        />
+        <ScanGrid
+          clockRef={clockRef}
+          scrollRef={scrollRef}
+          opacity={tier === 'high' ? 0.52 : 0.3}
+        />
         {cfg.bloom && <Effects />}
       </Suspense>
     </Canvas>

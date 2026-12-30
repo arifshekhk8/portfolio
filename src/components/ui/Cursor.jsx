@@ -41,6 +41,7 @@ export default function Cursor() {
         box = null
         ring.dataset.state = 'idle'
       }
+      start()
     }
 
     const onDown = () => ring.classList.add('is-down')
@@ -49,23 +50,34 @@ export default function Cursor() {
     const onEnter = () => { dot.style.opacity = '1'; ring.style.opacity = '1' }
 
     const tick = () => {
+      const goal = box
+        ? { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+        : pos
+      // Once the ring has caught up there is nothing left to draw until the
+      // pointer moves again.
+      const settled = Math.hypot(goal.x - ringPos.x, goal.y - ringPos.y) < 0.1
+
       dot.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`
 
       if (box) {
         // Ease the ring onto the element's box.
-        ringPos.x += (box.left + box.width / 2 - ringPos.x) * 0.24
-        ringPos.y += (box.top + box.height / 2 - ringPos.y) * 0.24
+        ringPos.x += (goal.x - ringPos.x) * 0.24
+        ringPos.y += (goal.y - ringPos.y) * 0.24
         ring.style.width = `${box.width + 12}px`
         ring.style.height = `${box.height + 12}px`
       } else {
-        ringPos.x += (pos.x - ringPos.x) * 0.18
-        ringPos.y += (pos.y - ringPos.y) * 0.18
+        ringPos.x += (goal.x - ringPos.x) * 0.18
+        ringPos.y += (goal.y - ringPos.y) * 0.18
         ring.style.width = ''
         ring.style.height = ''
       }
 
       ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%)`
-      raf = requestAnimationFrame(tick)
+      raf = settled ? 0 : requestAnimationFrame(tick)
+    }
+
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
     }
 
     document.documentElement.classList.add('has-cursor')
@@ -74,7 +86,7 @@ export default function Cursor() {
     window.addEventListener('pointerup', onUp)
     document.addEventListener('mouseleave', onLeave)
     document.addEventListener('mouseenter', onEnter)
-    raf = requestAnimationFrame(tick)
+    start()
 
     return () => {
       document.documentElement.classList.remove('has-cursor')

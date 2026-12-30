@@ -27,7 +27,7 @@ export function detectTier() {
 }
 
 export const tierSettings = {
-  high: { particles: 9000, dpr: [1, 2], bloom: true, links: true },
+  high: { particles: 9000, dpr: [1, 1.5], bloom: true, links: true },
   mid: { particles: 3800, dpr: [1, 1.5], bloom: false, links: true },
   low: { particles: 0, dpr: [1, 1], bloom: false, links: false },
 }
