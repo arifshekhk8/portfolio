@@ -1,5 +1,14 @@
 export const awards = [
   {
+    place: 'Finalist',
+    rank: 3,
+    title: 'Techfest 2026, IIT Bombay: InnovateX',
+    org: 'International final',
+    role: 'Team CTRL_V',
+    year: '2026',
+    note: 'Top five at the Bangladesh Zonal on 3 October 2026, and invited to the international final at IIT Bombay, India.',
+  },
+  {
     place: '1st Runner-Up',
     rank: 2,
     title: 'bKash NSUCEC Cybernauts Datathon 2026',
@@ -16,6 +25,15 @@ export const awards = [
     role: 'Team lead, Team Straw Hat',
     year: '2026',
     note: 'Vehicle detection on Bangladeshi highway CCTV, 26 to 27 June 2026.',
+  },
+  {
+    place: '4th Place',
+    rank: 3,
+    title: 'NeuraHack 2026 Final',
+    org: 'North South University',
+    role: 'Team Token Effort',
+    year: '2026',
+    note: 'Leak-prioritisation console for a city water utility, presented on 4 December 2026.',
   },
   {
     place: 'Finalist',
@@ -38,6 +56,10 @@ export const awards = [
 ]
 
 export const participation = [
+  { title: '2026 Shenzhen International FinTech Competition', org: 'Team ChainSentinel, Mandate' },
+  { title: 'Aethermind 2026', org: 'Preliminary round, BRAC University Computer Club · TerraProof AI' },
+  { title: 'Byte City AI Hackathon', org: 'RUET CSE Fest 2K27 · Night Watch' },
+  { title: 'BUP CSE Fest 2026 Hackathon', org: 'Preliminary round · GridWise' },
   { title: 'The Infinity AI BuildFest 2026', org: 'CloudCamp Bangladesh × BRAC University' },
   { title: 'IUT ICT Fest 2026 Hackathon', org: 'Islamic University of Technology' },
   { title: 'Idea Competition, IEEE ICADHI 2026', org: 'Daffodil International University' },
@@ -46,9 +68,30 @@ export const participation = [
 
 /**
  * Scans of the physical certificates. Each entry has a WebP preview for the
- * gallery and, where one exists, the original PDF.
+ * gallery and, where one exists, the original PDF. `focus` picks which part of
+ * a tall page the thumbnail shows.
  */
 export const certificates = [
+  {
+    id: 'mdpi-vehicles',
+    title: 'Certificate of Publication',
+    event: 'Vehicles, an open access journal by MDPI',
+    detail: 'First author, Vehicles 2026, 8(12), 324',
+    date: 'December 2026',
+    img: 'certificates/mdpi-vehicles-publication.webp',
+    pdf: 'certificates/mdpi-vehicles-publication.pdf',
+    ratio: '1.41',
+  },
+  {
+    id: 'techfest-iitb',
+    title: 'Selection and Invitation Letter',
+    event: 'Techfest 2026, IIT Bombay: InnovateX',
+    detail: 'Top five, Bangladesh Zonal, Team CTRL_V',
+    date: 'Zonal held 3 October 2026',
+    img: 'certificates/techfest-iit-bombay-invitation.webp',
+    ratio: '1.41',
+    focus: 'top',
+  },
   {
     id: 'duet-achievement',
     title: 'Certificate of Achievement',
@@ -86,6 +129,16 @@ export const certificates = [
     date: '27 June 2026',
     img: 'certificates/duet-cse-carnival-participant.webp',
     pdf: 'certificates/duet-cse-carnival-participant.pdf',
+    ratio: '1.41',
+  },
+  {
+    id: 'aethermind',
+    title: 'Certificate of Participation',
+    event: 'Aethermind 2026, The National Innovation Challenge',
+    detail: 'Preliminary round, BRAC University Computer Club',
+    date: '2026',
+    img: 'certificates/aethermind-2026-participation.webp',
+    pdf: 'certificates/aethermind-2026-participation.pdf',
     ratio: '1.41',
   },
   {

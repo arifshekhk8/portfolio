@@ -39,7 +39,6 @@ export const skillGroups = [
       { name: 'OpenCV', level: 84 },
       { name: 'ByteTrack', level: 80 },
       { name: 'Vision Transformers', level: 74 },
-      { name: 'Kolmogorov-Arnold Networks', level: 70 },
     ],
   },
   {
@@ -69,12 +68,14 @@ export const skillGroups = [
 ]
 
 export const competencies = [
+  'Full-stack web development',
   'Machine learning and deep learning',
   'Computer vision',
   'Feature engineering and data analysis',
   'REST API and system design',
   'Model evaluation and tuning',
-  'Full-stack web development',
+  'NLP and LLM systems',
+  'Edge AI and TinyML',
 ]
 
 export const softSkills = [

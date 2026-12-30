@@ -1,31 +1,31 @@
 export const profile = {
-  name: 'Md. Arif Shekh',
+  name: 'Md Arif Shekh',
   shortName: 'Arif Shekh',
   handle: 'arifshekhk8',
   roles: [
+    'Full-Stack Developer',
     'AI / Machine Learning Engineer',
     'Computer Vision',
-    'Backend Developer',
   ],
-  tagline: 'AI/ML · Computer Vision · Backend',
+  tagline: 'Full-Stack · AI/ML · Computer Vision',
   location: 'Dhaka, Bangladesh',
-  status: 'Open to internships and entry-level roles',
+  status: 'Full-Stack Developer at Real Capita Group',
 
   /* Kept deliberately short. The long version lives in the About section. */
   blurb:
-    'Final-year CSE student at IUBAT who builds machine-learning systems that have to hold up outside a notebook.',
+    'Full-stack developer and final-year CSE student at IUBAT. I build web platforms, and machine-learning systems that have to hold up outside a notebook.',
 
   bio: [
-    'I am in my final year of Computer Science and Engineering at IUBAT, sitting on a 3.69 CGPA, and most of what I actually know came from entering competitions and then having to make the thing run. Two of them ended with my team second in the country: the bKash NSUCEC Cybernauts Datathon and the DUET CSE Carnival AI Hackathon. I led both teams.',
-    'The work splits about evenly. On the research side I write papers. MedKAN, a Kolmogorov-Arnold Network for brain-tumour MRI, went to SPICSCON 2026, and my thesis on pedestrian crossing intention is being prepared for a journal. On the engineering side I build the backends, mostly Django and FastAPI, because a model nobody can call is not a product yet.',
-    'I also present, which turns out to matter more than people expect once you are standing at a grand finale with four minutes and a projector. Bangla is my first language and I work in English every day. Right now I am looking for a team where the model has to survive contact with real data.',
+    'I am a full-stack developer at Real Capita Group in Dhaka, full-time since October 2026, where I lead development of the group’s property website in Bangla and English. I am also in the last stretch of a Computer Science and Engineering degree at IUBAT, on a 3.71 CGPA.',
+    'The other half of my work is machine learning. My thesis research on pedestrian crossing prediction became a first-author paper, published in the MDPI journal Vehicles in December 2026. It checks whether the standard benchmarks let a model see the crossing it is supposed to predict. Often, they do.',
+    'Most of what I know about making things run came from competitions. Two of them ended with my team second in the country, the bKash NSUCEC Cybernauts Datathon and the DUET CSE Carnival AI Hackathon, and I led both teams. A third, Techfest InnovateX, took my team from the Bangladesh round to an invitation to the international final at IIT Bombay. I also present, which matters more than people expect once you are standing at a grand finale with four minutes and a projector.',
   ],
 
   metrics: [
-    { key: 'CGPA', val: '3.69', note: 'out of 4.00' },
-    { key: 'National podiums', val: '2', note: 'as team lead' },
-    { key: 'Papers', val: '2', note: 'first author' },
-    { key: 'Shipped projects', val: '12', note: 'and counting' },
+    { key: 'CGPA', val: '3.71', note: 'out of 4.00' },
+    { key: 'National awards', val: '4', note: 'two as runner-up' },
+    { key: 'Journal paper', val: '1', note: 'first author, published' },
+    { key: 'Projects', val: '19', note: 'listed below' },
   ],
 
   contact: {
@@ -44,8 +44,8 @@ export const profile = {
     {
       degree: 'B.Sc. in Computer Science & Engineering',
       org: 'IUBAT — International University of Business Agriculture and Technology',
-      result: 'CGPA 3.69 / 4.00',
-      period: '2023 — 2026 (expected)',
+      result: 'CGPA 3.71 / 4.00',
+      period: '2023 — early 2027 (expected)',
     },
     {
       degree: 'Higher Secondary Certificate, Science',

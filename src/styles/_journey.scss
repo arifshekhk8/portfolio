@@ -35,6 +35,16 @@
   .track__node { border-color: var(--amber); }
 }
 
+/* The current job reads as solid signal, the way a locked target does. */
+.track__item--work {
+  .track__stamp {
+    color: var(--void);
+    background: var(--signal);
+    border-color: var(--signal);
+  }
+  .track__node { background: var(--signal); }
+}
+
 .track__item--next {
   .track__stamp {
     color: var(--void);

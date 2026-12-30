@@ -5,9 +5,10 @@ import useReveal from '../hooks/useReveal.js'
 const KIND_LABEL = {
   edu: 'education',
   build: 'build',
+  work: 'employment',
   award: 'award',
   paper: 'paper',
-  next: 'open',
+  next: 'upcoming',
 }
 
 export default function Journey() {
@@ -17,7 +18,7 @@ export default function Journey() {
     <section className="section journey" id="journey" ref={ref}>
       <div className="scrim" aria-hidden="true" />
       <div className="wrap">
-        <SectionHead idx="03" title="Journey" note="2019 to now" />
+        <SectionHead idx="04" title="Journey" note="2019 to now" />
 
         <ol className="track">
           {journey.map((step) => (

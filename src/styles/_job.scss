@@ -1,0 +1,97 @@
+.job { isolation: isolate; }
+
+/* Room for the detection label, which hangs above the frame. */
+.job__box { margin-top: 1.6rem; }
+
+.job__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  padding: clamp(1.4rem, 3.2vw, 2.8rem);
+  border: 1px solid var(--hair-signal);
+  background: linear-gradient(160deg, rgba(13, 20, 32, 0.9), rgba(8, 12, 19, 0.94));
+}
+
+.job__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.job__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--signal);
+  margin-bottom: 0.4rem;
+}
+
+.job__role {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--bone);
+}
+
+.job__org {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--signal);
+}
+
+.job__unit { color: var(--mute); line-height: 1.7; }
+
+.job__summary {
+  font-size: clamp(1.02rem, 1.35vw, 1.14rem);
+  margin-top: 0.5rem;
+}
+
+.job__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--hair);
+
+  .metric__key { line-height: 1.5; letter-spacing: 0.1em; }
+}
+
+.job__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.job__points {
+  display: grid;
+  gap: 1.2rem;
+
+  > div {
+    display: grid;
+    gap: 0.3rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--hair-hot);
+  }
+
+  dt { color: var(--bone); }
+  dd { font-size: 1rem; line-height: 1.62; }
+}
+
+.job__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.job__status { color: var(--amber); line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .job__card { grid-template-columns: 1fr; }
+}

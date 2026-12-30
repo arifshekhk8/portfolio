@@ -1,6 +1,7 @@
 /**
- * Every project here is real, shipped, and linked to its repository.
- * `metrics` are the numbers that were actually measured, not estimates.
+ * Every project here is real. `metrics` are the numbers that were actually
+ * measured, not estimates. `links` holds public URLs only: leave it empty when
+ * the repository is private and the case study says so instead of linking to a 404.
  */
 
 export const filters = [
@@ -14,8 +15,72 @@ export const filters = [
 
 export const projects = [
   {
-    id: 'churn-survival',
+    id: 'pedestrian-intent',
     idx: '01',
+    title: 'Will they cross?',
+    subtitle: 'Pedestrian crossing prediction for driver-assistance systems',
+    org: 'MDPI Vehicles 2026, 8(12), 324',
+    award: 'Published paper',
+    role: 'First author, with N. Tabassum, M. A. S. Kamal and K. Yamada',
+    year: '2026',
+    tags: ['cv', 'research', 'ml'],
+    accent: 'signal',
+    featured: true,
+    stack: ['Python', 'PyTorch', 'BiLSTM', 'GRU', 'RNN', 'Transformer', 'PIE', 'JAAD', 'IDD-PeD'],
+    summary:
+      'A model that predicts whether a pedestrian will cross should not be shown the crossing first. I checked three public datasets frame by frame, and under the usual window placement most crossing examples do exactly that.',
+    detail: [
+      'When observation windows are taken from the end of a track, 67.9 percent of the crossing windows in PIE already contain a crossing frame. For JAAD it is 93.0 percent and for IDD-PeD 81.3 percent.',
+      'I rebuilt the PIE windows around the crossing event, which leaves 4,906 windows and no crossing frames in any of them. Removing the frames is not the whole fix: crossing and non-crossing windows still sit at different points in a track, so I added timing controls and measured again.',
+      'The evaluation compares BiLSTM, GRU, vanilla RNN and Transformer models over five seeds, with and without vehicle speed. No architecture is consistently better across the settings, and the measured benefit of vehicle speed depends on how the windows are built. The code, derived data and result files are public.',
+    ],
+    metrics: [
+      { key: 'PIE windows affected', val: '67.9%' },
+      { key: 'Clean windows', val: '4,906' },
+      { key: 'Datasets audited', val: '3' },
+      { key: 'Models compared', val: '4' },
+    ],
+    links: [
+      { label: 'Read the paper', url: 'https://doi.org/10.3390/vehicles8120324' },
+      { label: 'Code and data', url: 'https://github.com/arifshekhk8/pedestrian-crossing-temporal-validity' },
+      { label: 'Research archive', url: 'https://github.com/arifshekhk8/pedestrian-crossing-intention-pie' },
+    ],
+  },
+
+  {
+    id: 'sasthosetu',
+    idx: '02',
+    title: 'SasthoSetu',
+    subtitle: 'AI-assisted health platform for Bangladesh',
+    org: 'Team project, International AI Builders Congress entry',
+    role: 'AI and backend, team project',
+    year: '2026',
+    tags: ['ml', 'nlp', 'cv', 'backend'],
+    accent: 'signal',
+    featured: true,
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'scikit-learn', 'JavaScript', 'Docker', 'SQLAlchemy', 'FHIR R4', 'PWA'],
+    summary:
+      'A family describes the symptoms in Bangla, Banglish or English. SasthoSetu tells them how urgent it is and helps them find the right care nearby.',
+    detail: [
+      'Fixed safety rules read the message first. They can raise the urgency, and no model is allowed to lower it. A classifier then sets the level, and follow-up questions narrow down the likely causes. The same platform covers doctor booking, consultations, signed prescriptions, drug-interaction checks and hospital capacity.',
+      'I worked mainly on the AI layer and the backend around it: the triage pipeline and red-flag rules, the drug-safety checks, verifiable prescriptions, and image screens for skin, eye, mouth and chest photographs.',
+      'On 137 hand-written cases, the right cause comes first 95 percent of the time after the questions, up from 78 percent on the first note alone. Those cases are simulated and no doctor has reviewed them yet. This is a working demo: payments move no money and bed counts are sample data.',
+    ],
+    metrics: [
+      { key: 'Right cause, simulated', val: '95%' },
+      { key: 'Test cases', val: '137' },
+      { key: 'Red-flag rules', val: '11' },
+      { key: 'Drug pairs checked', val: '81' },
+    ],
+    links: [
+      { label: 'Live demo', url: 'https://sasthosetu.onrender.com' },
+      { label: 'Repository', url: 'https://github.com/meherabmehu/SasthoSetu' },
+    ],
+  },
+
+  {
+    id: 'churn-survival',
+    idx: '03',
     title: 'Churn, and when',
     subtitle: 'Customer churn and survival prediction',
     org: 'bKash NSUCEC Cybernauts Datathon 2026',
@@ -39,15 +104,12 @@ export const projects = [
       { key: 'IBS', val: '0.0132' },
       { key: 'Top-decile lift', val: '3.3x' },
     ],
-    links: [
-      { label: 'Survival model', url: 'https://github.com/arifshekhk8/nsucec-cybernauts-2026-churn-survival' },
-      { label: 'Competition pipeline', url: 'https://github.com/arifshekhk8/bkash-nsucec-churn-competition' },
-    ],
+    links: [],
   },
 
   {
     id: 'roadvision',
-    idx: '02',
+    idx: '04',
     title: 'RoadVision',
     subtitle: 'Vehicle detection on Bangladeshi highway CCTV',
     org: 'DUET CSE Carnival 2026 AI Hackathon',
@@ -71,76 +133,98 @@ export const projects = [
       { key: 'Classes', val: '13' },
       { key: 'National rank', val: '#2' },
     ],
-    links: [
-      { label: 'Train and inference', url: 'https://github.com/arifshekhk8/RoadVision-DUET-Train-Infer' },
-      { label: 'Hackathon repo', url: 'https://github.com/arifshekhk8/RoadVision-DUET-AI-Hackathon' },
-    ],
+    links: [],
   },
 
   {
-    id: 'pedestrian-intent',
-    idx: '03',
-    title: 'Will they cross?',
-    subtitle: 'Pedestrian crossing-intention prediction',
-    org: 'Undergraduate thesis, first-author journal paper in preparation',
-    award: 'First author',
-    role: 'Sole author',
+    id: 'dusttwin',
+    idx: '05',
+    title: 'DustTwin AI',
+    subtitle: 'Construction-dust forecasting and site containment',
+    org: 'Techfest 2026, IIT Bombay: InnovateX',
+    award: 'International finalist',
+    role: 'Team CTRL_V',
     year: '2026',
-    tags: ['cv', 'research', 'ml'],
-    accent: 'signal',
-    featured: true,
-    stack: ['Python', 'PyTorch', 'BiLSTM', 'YOLO26', 'ByteTrack', 'PIE dataset'],
-    summary:
-      'A two-stream BiLSTM that reads a pedestrian bounding-box track plus the ego vehicle speed and predicts whether that person is about to step into the road.',
-    detail: [
-      'Much of the published work on PIE leaks: clips from the same scene end up in both train and test, and the reported numbers quietly inflate. I rebuilt the split so that cannot happen, then measured again.',
-      'Under the leakage-free protocol the model reaches 0.932 ROC-AUC and 0.883 accuracy at 0.575 milliseconds per window, which puts it level with multimodal networks many times its size.',
-      'It runs live too. YOLO26 detects, ByteTrack maintains identity, and the BiLSTM paints an intent overlay on each track. The manuscript is targeted at a journal for late 2026.',
-    ],
-    metrics: [
-      { key: 'ROC-AUC', val: '0.932' },
-      { key: 'Accuracy', val: '0.883' },
-      { key: 'Latency', val: '0.575 ms' },
-      { key: 'Protocol', val: 'leak-free' },
-    ],
-    links: [
-      { label: 'Repository', url: 'https://github.com/arifshekhk8/pedestrian-crossing-intention-pie' },
-      { label: 'Thesis notes', url: 'https://github.com/arifshekhk8/pedestrian-vehicle-behavior-prediction' },
-    ],
-  },
-
-  {
-    id: 'medkan',
-    idx: '04',
-    title: 'MedKAN',
-    subtitle: 'Kolmogorov-Arnold Networks for brain-tumour MRI',
-    org: 'Paper submitted to SPICSCON 2026',
-    award: 'First author',
-    role: 'First author',
-    year: '2026',
-    tags: ['research', 'cv', 'ml'],
+    tags: ['ml', 'backend'],
     accent: 'amber',
     featured: true,
-    stack: ['Python', 'PyTorch', 'Kolmogorov-Arnold Networks', 'timm', 'Vision Transformers'],
+    stack: ['Python', 'Time-series forecasting', 'Prediction API', 'JavaScript', 'Simulation'],
     summary:
-      'MedKAN-B swaps the fixed activations of a standard network for learnable spline edges, then gets benchmarked against CNN and ViT baselines on four-class brain-tumour MRI.',
+      'Construction dust is usually dealt with after it has left the site. DustTwin forecasts it 30 seconds ahead and shows which misting zones to switch on first.',
     detail: [
-      'The interesting question was not peak accuracy, it was what happens when the data runs out. Medical datasets usually do.',
-      'So every architecture was retrained on 100, 50 and 25 percent of the training set. KAN layers hold their ground further down that curve than the transformer baselines, which is the argument the paper makes.',
-      'Submitted to SPICSCON 2026 as first author.',
+      'The project finished in the top five of the InnovateX segment at the Bangladesh Zonal, held at DUET on 3 October 2026, and the team was invited to the international final at IIT Bombay.',
+      'The model reads two minutes of past PM10 readings. On 15,065 held-out laboratory windows its mean error is 88.4 µg/m³. That beats assuming nothing changes, at 95.7, but a simple trailing average still does better, at 81.6.',
+      'Around it sit a local prediction service, a replay of recorded data and a simulation that compares four misting strategies over five cases. It is a software prototype: nothing has been measured on a real construction site yet.',
     ],
     metrics: [
-      { key: 'Classes', val: '4' },
-      { key: 'Data fractions', val: '100/50/25%' },
-      { key: 'Baselines', val: 'CNN + ViT' },
-      { key: 'Venue', val: 'SPICSCON' },
+      { key: 'Bangladesh Zonal', val: 'Top 5' },
+      { key: 'Forecast ahead', val: '30 s' },
+      { key: 'Test windows', val: '15,065' },
+      { key: 'Strategies compared', val: '4' },
     ],
-    links: [{ label: 'Repository', url: 'https://github.com/arifshekhk8/MedKAN-SPICSCON2026' }],
+    links: [{ label: 'Repository', url: 'https://github.com/arifshekhk8/DustTwin-AI' }],
+  },
+
+  {
+    id: 'leak-priority',
+    idx: '06',
+    title: 'Where is the leak?',
+    subtitle: 'Water-loss and leak prioritisation console',
+    org: 'NeuraHack 2026 Final, North South University',
+    award: '4th place',
+    role: 'Team Token Effort',
+    year: '2026',
+    tags: ['ml', 'backend'],
+    accent: 'amber',
+    featured: true,
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'scikit-learn', 'Streamlit', 'Docker', 'Prometheus', 'Grafana'],
+    summary:
+      'A city water utility has a few night crews and a lot of noisy signals. This console ranks where they should look first, and says how sure it is.',
+    detail: [
+      'Four independent checks read meter flow, pressure events, repair jobs, and citizen reports written in Bangla, English and Banglish. A fusion policy turns them into one ranked list with evidence, a confidence level and a flag for human review.',
+      'It suggests and never dispatches. When a sensor goes quiet or a check fails, the console says so and lowers its confidence. If the database stops, it keeps showing the last saved list and recovers by itself.',
+      'On a synthetic validation set it reached 1.00 precision and 0.97 recall on leaks, and it never called a billing mistake a leak. All of the data is synthetic, so those numbers describe the logic, not a real city.',
+    ],
+    metrics: [
+      { key: 'Final rank', val: '#4' },
+      { key: 'Automated tests', val: '134' },
+      { key: 'Recall, synthetic', val: '0.97' },
+      { key: 'p95, 25 users', val: '57 ms' },
+    ],
+    links: [{ label: 'Repository', url: 'https://github.com/arifshekhk8/neurahack-final' }],
+  },
+
+  {
+    id: 'fall-detection',
+    idx: '07',
+    title: 'Before the fall',
+    subtitle: 'Pre-impact fall detection for a low-cost microcontroller',
+    org: 'Independent research',
+    role: 'Research and implementation',
+    year: '2026',
+    tags: ['ml', 'research'],
+    accent: 'signal',
+    featured: true,
+    stack: ['Python', 'PyTorch', 'TensorFlow Lite', 'INT8 quantisation', 'C++', 'ESP32'],
+    summary:
+      'Can a very small network notice a fall before the person lands, and does it still work on a dataset it has never seen? The answers are yes, and not reliably.',
+    detail: [
+      'A separable CNN with about 25 thousand parameters gives 663 ms of mean warning and catches 91.8 percent of 2,346 fall trials before impact. At that setting it also raises 293 false alarms an hour, far too many for a wearable.',
+      'Within one dataset, macro-F1 sits between 0.95 and 0.98. Hold a whole dataset out and it drops to 0.84 on KFall and 0.34 on FallAllD. That gap is the main finding.',
+      'The INT8 model is 22.5 KB and loses 0.22 points of accuracy in desktop verification. The ESP32 firmware is prepared, but latency, memory and battery have not been measured on hardware yet.',
+    ],
+    metrics: [
+      { key: 'INT8 model', val: '22.5 KB' },
+      { key: 'Mean lead time', val: '663 ms' },
+      { key: 'Caught in time', val: '91.8%' },
+      { key: 'False alarms', val: '293/h' },
+    ],
+    links: [{ label: 'Repository', url: 'https://github.com/arifshekhk8/preimpact-fall-detection-tinyml' }],
   },
 
   {
     id: 'cowork',
-    idx: '05',
+    idx: '08',
     title: 'CoWork API',
     subtitle: 'Multi-tenant coworking-space booking service',
     org: 'IUT ICT Fest 2026 Hackathon, Team Straw Hat',
@@ -163,12 +247,12 @@ export const projects = [
       { key: 'Deploy', val: 'Docker' },
       { key: 'Contract', val: 'strict' },
     ],
-    links: [{ label: 'Repository', url: 'https://github.com/arifshekhk8/StrawHat_ICT_Fest_Hackathon_Preliminary' }],
+    links: [],
   },
 
   {
     id: 'dry-run',
-    idx: '06',
+    idx: '09',
     title: 'Dry Run',
     subtitle: 'Browser-based robotic-arm control suite',
     org: 'Techathon 2026, IUT Robotics Society',
@@ -193,14 +277,43 @@ export const projects = [
       { key: 'Type safety', val: 'strict' },
     ],
     links: [
+      { label: 'Live demo', url: 'https://techathon2026-straw-hat-final.vercel.app' },
       { label: 'Final build', url: 'https://github.com/arifshekhk8/Techathon2026-Straw_Hat-Final' },
       { label: 'Prototype', url: 'https://github.com/arifshekhk8/Techathon2026-Straw_Hat' },
     ],
   },
 
   {
+    id: 'mandate',
+    idx: '10',
+    title: 'Mandate',
+    subtitle: 'Owner-approved agent wallet for business bills',
+    org: '2026 Shenzhen International FinTech Competition',
+    role: 'Team ChainSentinel',
+    year: '2026',
+    tags: ['backend'],
+    accent: 'signal',
+    featured: true,
+    stack: ['Node.js', 'JavaScript', 'Solidity', 'SQLite', 'Ethereum Sepolia', 'Groq LLM'],
+    summary:
+      'An AI agent can read an invoice and propose a payment. It should not be able to decide one. Here the owner approves exact amounts, and a smart contract enforces them.',
+    detail: [
+      'The model interprets the request and proposes a plan. The owner confirms the bill details. A restricted agent then submits the payment, and the vault checks authority, amount, recipient, budget, reserve, expiry and replay on its own.',
+      'In a 40-case local evaluation it extracted 156 of 156 invoice fields and completed 19 of 20 ordinary tasks, with no wrong transfer observed. The same cases were used to repair earlier failures, so this is not a held-out score.',
+      'It is a prototype. Every bill is synthetic, the tokens have no cash value, and it runs only on a local chain and the Sepolia test network.',
+    ],
+    metrics: [
+      { key: 'Fields extracted', val: '156/156' },
+      { key: 'Ordinary tasks', val: '19/20' },
+      { key: 'Wrong transfers', val: '0' },
+      { key: 'Network', val: 'testnet' },
+    ],
+    links: [{ label: 'Repository', url: 'https://github.com/arifshekhk8/chainsentinel-mandate' }],
+  },
+
+  {
     id: 'olikbochon',
-    idx: '07',
+    idx: '11',
     title: 'অলীকবচন',
     subtitle: 'Bengali LLM hallucination detection',
     org: 'IUT ICT Fest 2026 Datathon, Team sudo_rm_-rf',
@@ -210,16 +323,16 @@ export const projects = [
     tags: ['nlp', 'ml'],
     accent: 'amber',
     featured: false,
-    stack: ['Python', 'Transformers', 'NLP', 'Kaggle'],
+    stack: ['Python', 'llama.cpp', 'Gemma', 'BM25', 'Kaggle'],
     summary:
       'Binary faithfulness classification on Bengali prompt and response pairs, with a hard constraint: no hosted LLM APIs, everything runs offline inside a Kaggle notebook.',
     detail: [
-      'The constraint is the whole problem. You cannot call a big model to judge the small one, so the detector has to carry its own understanding of Bengali.',
-      'Twenty days, fully reproducible offline inference, private leaderboard rank 14.',
+      'Cheap, precise checks go first: Bengali grammar rules, a solver for templated maths problems, answer banks and an idiom dictionary. Only the rows they cannot settle reach a local Gemma model, which judges them with evidence retrieved from Bengali Wikipedia.',
+      'Self-evaluation on 299 labelled samples gave a macro-F1 of 0.905. The notebook ran once online and once with the internet disabled, and both runs produced the same submission byte for byte. Private leaderboard rank 14.',
     ],
     metrics: [
       { key: 'Private LB', val: '#14' },
-      { key: 'Language', val: 'Bengali' },
+      { key: 'Macro-F1, self-eval', val: '0.905' },
       { key: 'Runtime', val: 'offline' },
       { key: 'Window', val: '20 days' },
     ],
@@ -228,7 +341,7 @@ export const projects = [
 
   {
     id: 'aamal',
-    idx: '08',
+    idx: '12',
     title: 'Aamal Foods',
     subtitle: 'Full-stack e-commerce platform',
     org: 'Independent build',
@@ -255,13 +368,33 @@ export const projects = [
   },
 ]
 
-/** Coursework and smaller builds, listed rather than given full cards. */
+/**
+ * Coursework and smaller builds, listed rather than given full cards.
+ * Leave `url` out when the repository is private.
+ */
 export const sideProjects = [
+  {
+    title: 'TerraProof AI',
+    note: 'Clickable mockup for checking tenant farmers’ plots from satellite data before a loan. Aethermind 2026.',
+    stack: 'JavaScript · HTML · CSS',
+    url: 'https://arifshekhk8.github.io/aethermind-2026/',
+  },
+  {
+    title: 'Night Watch',
+    note: 'Real-time fraud rule engine that turns spoken-English rules into exact ones. Team build, Byte City AI Hackathon.',
+    stack: 'Node.js · Groq LLM',
+    url: 'https://github.com/golammoula287/byte-city-mission-001',
+  },
+  {
+    title: 'Oasis Infobyte data-science tasks',
+    note: 'Five tasks: classification, unemployment analysis, car prices, spam detection and sales prediction.',
+    stack: 'Python · scikit-learn',
+    url: 'https://github.com/arifshekhk8/OIBSIP',
+  },
   {
     title: 'AI-based loan-approval expert system',
     note: 'Hybrid rule-based, Bayesian and Random Forest pipeline over 4,269 applicants.',
     stack: 'Python · scikit-learn',
-    url: 'https://github.com/arifshekhk8/AI-Course-Assignment',
   },
   {
     title: 'Library management system',
@@ -273,7 +406,6 @@ export const sideProjects = [
     title: 'OSPF dynamic-routing migration',
     note: 'Single-area OSPF across Dhaka, Chattogram and Sylhet, benchmarked against RIP.',
     stack: 'Cisco Packet Tracer',
-    url: 'https://github.com/arifshekhk8/networking-assignment',
   },
   {
     title: 'Daily minimum temperature forecasting',

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Lock, X } from 'lucide-react'
 
 /** Full case study, opened from a project card. */
 export default function CaseStudy({ project, onClose }) {
@@ -96,14 +96,21 @@ export default function CaseStudy({ project, onClose }) {
             </ul>
           </div>
 
-          <div className="study__links">
-            {project.links.map((l) => (
-              <a key={l.url} className="btn btn--ghost" href={l.url} target="_blank" rel="noreferrer">
-                <span>{l.label}</span>
-                <ArrowUpRight size={14} strokeWidth={2.4} />
-              </a>
-            ))}
-          </div>
+          {project.links.length > 0 ? (
+            <div className="study__links">
+              {project.links.map((l) => (
+                <a key={l.url} className="btn btn--ghost" href={l.url} target="_blank" rel="noreferrer">
+                  <span>{l.label}</span>
+                  <ArrowUpRight size={14} strokeWidth={2.4} />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p className="study__private mono">
+              <Lock size={13} strokeWidth={2.4} aria-hidden="true" />
+              The code for this one is private
+            </p>
+          )}
         </div>
       </div>
     </div>

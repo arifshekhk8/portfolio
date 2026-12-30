@@ -19,7 +19,7 @@ export default function Footer() {
         </nav>
 
         <div className="footer__meta mono">
-          <span>Built with React, Three.js and GSAP</span>
+          <span>Built with React and Three.js</span>
           <span>Dhaka, Bangladesh</span>
         </div>
 

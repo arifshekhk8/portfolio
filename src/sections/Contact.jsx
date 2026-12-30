@@ -28,7 +28,7 @@ export default function Contact() {
     <section className="section contact" id="contact" ref={ref}>
       <div className="scrim" aria-hidden="true" />
       <div className="wrap">
-        <SectionHead idx="06" title="Contact" note={profile.status} />
+        <SectionHead idx="07" title="Contact" note="say hello" />
 
         <div className="contact__grid">
           <div className="contact__left">

@@ -11,7 +11,7 @@ export default function Skills() {
     <section className="section skills" id="skills" ref={ref}>
       <div className="scrim scrim--full" aria-hidden="true" />
       <div className="wrap">
-        <SectionHead idx="04" title="Skills" note="self-assessed, same scale as my BDjobs profile" />
+        <SectionHead idx="05" title="Skills" note="self-assessed, same scale as my BDjobs profile" />
 
         <div className="skills__grid">
           {skillGroups.map((group) => (

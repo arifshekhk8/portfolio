@@ -20,7 +20,7 @@ export default function Awards() {
     <section className="section awards" id="awards" ref={ref}>
       <div className="scrim" aria-hidden="true" />
       <div className="wrap">
-        <SectionHead idx="05" title="Awards" note={`${certificates.length} certificates on file`} />
+        <SectionHead idx="06" title="Awards" note={`${certificates.length} certificates on file`} />
 
         <ol className="podium">
           {awards.map((a) => (
@@ -66,6 +66,7 @@ export default function Awards() {
                     <img
                       src={`${BASE}${c.img}`}
                       alt=""
+                      style={{ objectPosition: c.focus }}
                       loading="lazy"
                       decoding="async"
                     />

@@ -7,10 +7,22 @@
   padding-block: clamp(6rem, 14vh, 9rem) clamp(5rem, 12vh, 7rem);
 }
 
+/* Eyebrow across the top, then text on the left and portrait on the right.
+   Both start on the same line, so the portrait's frame lines up with the
+   name's. */
+.hero__grid {
+  --box-gap: clamp(0.4rem, 1.5vh, 1rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.1rem, 2.4vh, 1.9rem) clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
 /* minmax(0, 1fr) is load-bearing. With an implicit auto track, justify-items:
    start sizes children to max-content, and the eyebrow and stat row then push
    the whole grid past the viewport on narrow screens. */
-.hero__grid {
+.hero__main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.1rem, 2.4vh, 1.9rem);
@@ -21,6 +33,7 @@
 
 /* ---- eyebrow ---- */
 .hero__eyebrow {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -48,7 +61,7 @@
 /* ---- the name, inside its detection box ---- */
 .hero__box {
   padding: clamp(0.7rem, 1.6vw, 1.1rem) clamp(0.9rem, 2vw, 1.4rem);
-  margin-block: clamp(0.4rem, 1.5vh, 1rem);
+  margin-block: var(--box-gap);
 }
 
 .hero__name {
@@ -72,6 +85,35 @@
 
 @keyframes heroRise {
   to { transform: translateY(0); }
+}
+
+/* ---- the portrait ----
+   The backdrop is cut out of the source image, so the subject stands directly
+   on the scene. Width follows the viewport height as well, so the whole frame
+   stays on the first screen of a short laptop. */
+.hero__photo {
+  width: min(27vw, 360px, 40svh);
+  margin-block-start: var(--box-gap);
+  /* Keeps the frame clear of the scroll cue. */
+  margin-inline-end: clamp(1rem, 3vw, 3rem);
+  padding: 12px;
+  background:
+    radial-gradient(ellipse 72% 46% at 50% 100%, rgba(79, 227, 176, 0.15), transparent 72%),
+    linear-gradient(to bottom, rgba(13, 20, 32, 0.28), rgba(5, 7, 11, 0.7));
+
+  img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(0.86) contrast(1.06) brightness(0.94);
+    transition: filter var(--dur-slow) var(--ease-out);
+    /* The crop ends mid-thigh. Without this it stops on a hard horizontal
+       edge; the fade dissolves it into the scene instead. */
+    mask-image: linear-gradient(to bottom, #000 80%, rgba(0, 0, 0, 0.4) 93%, transparent 100%);
+  }
+
+  &:hover img {
+    filter: grayscale(0) contrast(1) brightness(1);
+  }
 }
 
 /* ---- classifier readout ---- */
@@ -169,6 +211,18 @@
 @keyframes scrollRail {
   0% { transform: translateY(-100%); }
   60%, 100% { transform: translateY(320%); }
+}
+
+/* Stacked, with the portrait under the text so the name still comes first. */
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+
+  .hero__photo {
+    width: min(100%, 240px);
+    /* The label hangs above the frame, so it needs room below the stats. */
+    margin-block-start: 2.4rem;
+    margin-inline-end: 0;
+  }
 }
 
 @media (max-width: 720px) {

@@ -77,6 +77,9 @@
 
 .card--wide { grid-column: span 3; }
 
+/* An odd card at the end fills its row instead of leaving a hole. */
+.card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 /* Corner brackets, hidden until hover. */
 .card__corner {
   position: absolute;
@@ -132,7 +135,9 @@
   opacity: 0;
 }
 
-.card > *:not(.card__hit) { position: relative; }
+/* The decorations stay absolute. Left out of this list, the scan bar takes up a
+   third of the card in normal flow and pushes the content down. */
+.card > *:not(.card__hit, .card__corner, .card__scan) { position: relative; }
 
 .card__top {
   display: flex;
@@ -232,7 +237,7 @@
   background: var(--hair);
   border: 1px solid var(--hair);
 
-  a {
+  .work__more-row {
     display: grid;
     grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.6fr) auto auto;
     align-items: center;
@@ -240,6 +245,12 @@
     padding: 1rem 1.2rem;
     background: var(--void-2);
     transition: background var(--dur-fast), color var(--dur-fast);
+
+    > svg { color: var(--mute); }
+  }
+
+  a.work__more-row {
+    > svg { color: inherit; }
 
     &:hover {
       background: var(--void-3);
@@ -272,7 +283,7 @@
 @media (max-width: 760px) {
   .work__grid { grid-template-columns: 1fr; }
   .card, .card--wide { grid-column: span 1; }
-  .work__more-list a {
+  .work__more-list .work__more-row {
     grid-template-columns: 1fr auto;
     grid-template-areas: 'name arrow' 'note note' 'stack stack';
     gap: 0.35rem;

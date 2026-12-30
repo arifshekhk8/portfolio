@@ -4,11 +4,12 @@ import useScrollSpy from '../../hooks/useScrollSpy.js'
 
 const LINKS = [
   { id: 'about', label: 'About', idx: '01' },
-  { id: 'work', label: 'Work', idx: '02' },
-  { id: 'journey', label: 'Journey', idx: '03' },
-  { id: 'skills', label: 'Skills', idx: '04' },
-  { id: 'awards', label: 'Awards', idx: '05' },
-  { id: 'contact', label: 'Contact', idx: '06' },
+  { id: 'experience', label: 'Experience', idx: '02' },
+  { id: 'work', label: 'Work', idx: '03' },
+  { id: 'journey', label: 'Journey', idx: '04' },
+  { id: 'skills', label: 'Skills', idx: '05' },
+  { id: 'awards', label: 'Awards', idx: '06' },
+  { id: 'contact', label: 'Contact', idx: '07' },
 ]
 
 const IDS = ['top', ...LINKS.map((l) => l.id)]
@@ -80,7 +81,7 @@ export default function Nav({ scrollRef }) {
 
           <a className="nav__hire mono" href="#contact">
             <span className="nav__hire-dot" aria-hidden="true" />
-            Available
+            Say hello
           </a>
 
           <button

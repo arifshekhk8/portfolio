@@ -149,3 +149,6 @@
     text-transform: none;
   }
 }
+
+/* Long competencies wrap instead of pushing past a 320px screen. */
+.skills__chips .chip { white-space: normal; }

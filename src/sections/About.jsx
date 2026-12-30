@@ -1,9 +1,6 @@
 import profile from '../data/profile.js'
 import SectionHead from '../components/ui/SectionHead.jsx'
-import DetectionBox from '../components/ui/DetectionBox.jsx'
 import useReveal from '../hooks/useReveal.js'
-
-const BASE = import.meta.env.BASE_URL
 
 export default function About() {
   const ref = useReveal()
@@ -33,19 +30,6 @@ export default function About() {
           </div>
 
           <div className="about__side">
-            <DetectionBox className="about__photo" label="arif_shekh" conf="1.00">
-              <img
-                src={`${BASE}arif-portrait.webp`}
-                srcSet={`${BASE}arif-portrait-sm.webp 300w, ${BASE}arif-portrait.webp 539w`}
-                sizes="(max-width: 900px) 58vw, 340px"
-                alt="Md. Arif Shekh"
-                width="539"
-                height="903"
-                loading="lazy"
-                decoding="async"
-              />
-            </DetectionBox>
-
             <ul className="about__edu" data-reveal-child>
               {profile.education.map((e) => (
                 <li key={e.degree}>

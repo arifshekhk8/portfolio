@@ -4,6 +4,7 @@ import Nav from './components/ui/Nav.jsx'
 import Cursor from './components/ui/Cursor.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
+import Employment from './sections/Employment.jsx'
 import Work from './sections/Work.jsx'
 import Journey from './sections/Journey.jsx'
 import Skills from './sections/Skills.jsx'
@@ -50,6 +51,7 @@ export default function App() {
         <main id="main">
           <Hero />
           <About />
+          <Employment />
           <Work />
           <Journey />
           <Skills />
