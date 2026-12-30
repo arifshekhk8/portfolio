@@ -123,11 +123,11 @@ export const journey = [
   },
   {
     date: 'Dec 2026',
-    stamp: 'SHIP',
-    title: 'SasthoSetu, an AI health platform for Bangladesh',
-    org: 'Team project, International AI Builders Congress entry',
-    note: 'Six months of work on symptom triage in Bangla and English, now running as a live demo.',
-    kind: 'build',
+    stamp: 'TOP 10',
+    title: 'Top 10, International AI Builders Congress',
+    org: 'Team Straw Hat, SasthoSetu',
+    note: 'An AI health platform for Bangladesh. Six months of work on symptom triage in Bangla and English, now running as a live demo.',
+    kind: 'award',
   },
   {
     date: 'Early 2027',

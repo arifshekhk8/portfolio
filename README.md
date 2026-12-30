@@ -21,7 +21,7 @@ through as you scroll.
 | Work | 12 projects with the numbers that were actually measured, filterable, each opening a full case study, plus 7 smaller builds |
 | Journey | 17 dated milestones from SSC in 2019 to now |
 | Skills | 5 banks of segmented level meters |
-| Awards | 6 competition results, 8 participations, 9 certificates and letters in a lightbox |
+| Awards | 7 competition results, 8 participations, 9 certificates and letters in a lightbox |
 | Contact | Email, profiles, references, and a form that composes a mailto |
 
 ## The design
