@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Immersive 3D portfolio of Md. Arif Shekh — AI/ML & Computer Vision Engineer",
+  "description": "Immersive 3D portfolio of Md Arif Shekh — Full-Stack Developer and AI/ML Engineer",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,7 +13,6 @@
   "dependencies": {
     "@react-three/fiber": "^9.6.1",
     "@react-three/postprocessing": "^3.0.4",
-    "gsap": "^3.15.0",
     "lucide-react": "^1.27.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
